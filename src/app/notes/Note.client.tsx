@@ -1,27 +1,29 @@
+"use client";
+
 import { useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useDebouncedCallback } from "use-debounce";
-import { fetchNotes } from "../../services/noteService";
-import NoteList from "../NoteList/NoteList";
-import Pagination from "../Pagination/Pagination";
-import SearchBox from "../SearchBox/SearchBox";
-import Modal from "../Modal/Modal";
-import NoteForm from "../NoteForm/NoteForm";
-import Loader from "../Loader/Loader";
-import ErrorMessage from "../ErrorMessage/ErrorMessage";
-import css from "./App.module.css";
+import { fetchNotes } from "@/lib/api";
+import NoteList from "@/components/NoteList/NoteList";
+import Pagination from "@/components/Pagination/Pagination";
+import SearchBox from "@/components/SearchBox/SearchBox";
+import Modal from "@/components/Modal/Modal";
+import NoteForm from "@/components/NoteForm/NoteForm";
+import Loader from "@/components/Loader/Loader";
+import css from "./NotesPage.module.css";
 
 const PER_PAGE = 12;
 
-export default function App() {
+export default function NotesClient() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const { data, isLoading, isError, isPlaceholderData } = useQuery({
+  const { data, isLoading, isPlaceholderData } = useQuery({
     queryKey: ["notes", page, search],
     queryFn: () => fetchNotes({ page, perPage: PER_PAGE, search }),
     placeholderData: keepPreviousData,
+    throwOnError: true,
   });
 
   const notes = data?.notes ?? [];
@@ -59,7 +61,6 @@ export default function App() {
       </header>
 
       {isLoading && <Loader />}
-      {isError && <ErrorMessage />}
       {notes.length > 0 && <NoteList notes={notes} />}
       {data && notes.length === 0 && <p>No notes found.</p>}
 

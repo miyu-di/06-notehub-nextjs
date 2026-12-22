@@ -1,10 +1,10 @@
 import axios from "axios";
-import type { NewNote, Note } from "../types/note";
+import type { NewNote, Note } from "@/types/note";
 
 const api = axios.create({
   baseURL: "https://notehub-public.goit.study/api",
   headers: {
-    Authorization: `Bearer ${import.meta.env.VITE_NOTEHUB_TOKEN}`,
+    Authorization: `Bearer ${process.env.NEXT_PUBLIC_NOTEHUB_TOKEN}`,
   },
 });
 
@@ -23,6 +23,11 @@ export const fetchNotes = async (
   params: FetchNotesParams,
 ): Promise<FetchNotesResponse> => {
   const { data } = await api.get<FetchNotesResponse>("/notes", { params });
+  return data;
+};
+
+export const fetchNoteById = async (id: Note["id"]): Promise<Note> => {
+  const { data } = await api.get<Note>(`/notes/${id}`);
   return data;
 };
 

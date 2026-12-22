@@ -3,13 +3,13 @@ import ReactPaginateModule from "react-paginate";
 import type { ReactPaginateProps } from "react-paginate";
 import css from "./Pagination.module.css";
 
-type ModuleWithDefault<T> = { default: T };
+type ModuleWithDefault<T> = { default?: T };
 
-const ReactPaginate = (
+const ReactPaginate = ((
   ReactPaginateModule as unknown as ModuleWithDefault<
     ComponentType<ReactPaginateProps>
   >
-).default;
+).default ?? ReactPaginateModule) as ComponentType<ReactPaginateProps>;
 
 interface PaginationProps {
   totalPages: number;
