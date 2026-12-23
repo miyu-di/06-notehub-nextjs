@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useDebouncedCallback } from "use-debounce";
 import { fetchNotes } from "@/lib/api";
@@ -29,9 +29,11 @@ export default function NotesClient() {
   const notes = data?.notes ?? [];
   const totalPages = data?.totalPages ?? 0;
 
-  if (!isPlaceholderData && totalPages > 0 && page > totalPages) {
-    setPage(totalPages);
-  }
+  useEffect(() => {
+    if (!isPlaceholderData && totalPages > 0 && page > totalPages) {
+      setPage(totalPages);
+    }
+  }, [page, totalPages, isPlaceholderData]);
 
   const handleSearch = useDebouncedCallback((value: string) => {
     setSearch(value);
